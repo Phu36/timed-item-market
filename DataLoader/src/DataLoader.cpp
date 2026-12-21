@@ -202,18 +202,17 @@ static vector<string> SplitLine(const string& line, char character){
 }
 
 //load file txt table
-int DL_LoadTable(const char* path, char delimiter) {
-    if (path == nullptr) {
+int DL_LoadTable(const char* path, char delimiter){
+    if (path == nullptr){
         return 0;
     }
-
-    if (delimiter == '\0') {
+    if (delimiter == '\0'){
         return 0;
     }
 
     ifstream file(path);
 
-    if (!file.is_open()) {
+    if (!file.is_open()){
         return 0;
     }
 
@@ -224,7 +223,7 @@ int DL_LoadTable(const char* path, char delimiter) {
     int expectedColumnCount = 0;
     bool headerFound = false;
 
-    while (getline(file, line)) {
+    while (getline(file, line)){
         if (IsComment(line)) {
             continue;
         }
@@ -232,7 +231,7 @@ int DL_LoadTable(const char* path, char delimiter) {
         vector<string> fields = SplitLine(line, delimiter);
 
         //dong dau tien hop le la header
-        if (!headerFound) {
+        if (!headerFound){
             expectedColumnCount = static_cast<int>(fields.size());
 
             if (expectedColumnCount == 0) {
@@ -246,14 +245,14 @@ int DL_LoadTable(const char* path, char delimiter) {
         }
 
         //kiem tra so cot cua cac dong
-        if (static_cast<int>(fields.size()) != expectedColumnCount) {
+        if (static_cast<int>(fields.size()) != expectedColumnCount){
             return 0;
         }
 
         tempTable.push_back(fields);
     }
 
-    if (file.bad() || !headerFound) {
+    if (file.bad() || !headerFound){
         return 0;
     }
 
@@ -263,6 +262,45 @@ int DL_LoadTable(const char* path, char delimiter) {
     tableCollumCount = expectedColumnCount;
 
     return 1;
+}
+
+//lay gia tri chuoi theo row va column
+const char* DL_GetField(int row, int column){
+    if (row < 0 || row >= static_cast<int>(table.size())){
+        return nullptr;
+    }
+
+    if (column < 0 ||
+        column >= static_cast<int>(table[row].size())){
+        return nullptr;
+    }
+
+    return table[row][column].c_str();
+}
+
+
+//lay gia tri int theo row va column
+int DL_GetFieldInt(int row, int column, int defaultValue){
+    const char* value = DL_GetField(row, column);
+    int result;
+
+    if (!IsInt(value, result)){
+        return defaultValue;
+    }
+    return result;
+}
+
+
+//lay gia tri double theo row va column
+double DL_GetFieldDouble(int row, int column, double defaultValue){
+    const char* value = DL_GetField(row, column);
+    double result;
+
+    if (!IsDoulbe(value, result)) {
+        return defaultValue;
+    }
+
+    return result;
 }
 
 
