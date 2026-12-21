@@ -38,7 +38,7 @@ static bool IsComment(string& line){
     return false;
 }
 
-static bool IsInt(char* value, int& result){
+static bool IsInt(const char* value, int& result){
     if (value==nullptr)
     {
        return false;
@@ -64,7 +64,7 @@ static bool IsInt(char* value, int& result){
 
 }
 
-static bool IsDoulbe(char* value, int& result){
+static bool IsDoulbe(const char* value, double& result){
     if(value==nullptr){
         return false;
     }
@@ -134,5 +134,47 @@ const char* DL_getValueString(const char* key, const char* defaultValue){
         return defaultValue;
     }
     return it->second.c_str();
+    
+}
+int DL_getValueInt(const char* key, int defaultValue){
+    if (key==nullptr)
+    {
+        return defaultValue;
+    }
+    auto it = config.find(key);
+    if (it==config.end())
+    {
+        return defaultValue;
+    }
+
+    int result;
+    bool checkInt = IsInt(it->second.c_str(), result);
+    if (checkInt==false)
+    {
+        return defaultValue;
+    }
+    
+    return result;
+    
+}
+
+double DL_getValueDouble(const char* key, double defaultValue){
+    if (key==nullptr)
+    {
+        return defaultValue;
+    }
+    auto it = config.find(key);
+    if (it==config.end())
+    {
+       return defaultValue;
+    }
+
+    double result;
+    bool checkDou = IsDoulbe(it->second.c_str(),result);
+    if (checkDou==false)
+    {
+        return defaultValue;
+    }
+    return result;
     
 }
