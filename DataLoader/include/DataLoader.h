@@ -17,7 +17,7 @@
 //load file txt
 DL_API int DL_LoadConfig(char* path);
 DL_API int DL_getValueInt(char* key, int defaultValue);
-DL_API char* DL_getValueString(char* key, char* defaultValue);
+DL_API const char* DL_getValueString(const char* key, const char* defaultValue);
 DL_API double DL_getValueDouble(char* key, double defaultValue);
 
 //load table

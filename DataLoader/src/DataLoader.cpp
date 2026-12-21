@@ -4,6 +4,7 @@
 #include <fstream>
 #include <unordered_map>
 #include <cerrno>
+#include <string>
 using namespace std;
 
 static unordered_map<string, string> config;
@@ -81,5 +82,57 @@ static bool IsDoulbe(char* value, int& result){
     }
     result = static_cast<double>(number);
     return true;
+    
+}
+int DL_LoadConfig(char* path){
+    if (path==nullptr)
+    {
+        return 0;
+    }
+    ifstream file(path);
+    if(file.is_open()==false){
+        return 0;
+    }
+    //dung bien tam de tranh mat du lieu neu file bi loi
+    unordered_map<string,string> tempConfig;
+    string line;
+    while (getline(file, line)) {
+        if (IsComment(line)){
+            continue;
+        }
+
+        size_t pos = line.find('=');
+
+        string key = Trim(line.substr(0, pos));
+        string value = Trim(line.substr(pos + 1, line.size()-(pos+1)));
+
+        //kiem tra key
+        if (key.empty()){
+            return 0;
+        }
+
+        tempConfig[key] = value;
+    }
+
+    if (file.bad()) {
+        return 0;
+    }
+    config.swap(tempConfig);
+    return 1;
+    
+}
+
+//gia tri kieu chuoi
+const char* DL_getValueString(const char* key, const char* defaultValue){
+    if (key==nullptr)
+    {
+        return defaultValue;
+    }
+    auto it = config.find(key);
+    if (it==config.end())
+    {
+        return defaultValue;
+    }
+    return it->second.c_str();
     
 }
