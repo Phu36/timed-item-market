@@ -1,19 +1,18 @@
-#include <DataLoader.h>
+#include "../include/DataLoader.h"
 #include <iostream>
 #include <vector>
 #include <fstream>
 #include <unordered_map>
 #include <cerrno>
 #include <string>
+#include <climits>
+#include <cmath>
 using namespace std;
 
 static unordered_map<string, string> config;
 static vector<vector<string>> table;
 static int tableCollumCount = 0 ;
 
-int DL_LoadConfig(char* path){
-
-}
 
 static string Trim(const string s){
     size_t first = 0;
@@ -84,7 +83,7 @@ static bool IsDoulbe(const char* value, double& result){
     return true;
     
 }
-int DL_LoadConfig(char* path){
+int DL_LoadConfig(const char* path){
     if (path==nullptr)
     {
         return 0;
@@ -177,4 +176,18 @@ double DL_getValueDouble(const char* key, double defaultValue){
     }
     return result;
     
+}
+
+void DL_DeleteConfig() {
+    config.clear();
+}
+
+void DL_DeleteTable() {
+    table.clear();
+    tableCollumCount = 0;
+}
+
+void DL_DeleteAll() {
+    DL_DeleteConfig();
+    DL_DeleteTable();
 }

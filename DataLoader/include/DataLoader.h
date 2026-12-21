@@ -1,6 +1,9 @@
 
 #pragma once
-#ifdef _WIN32
+
+#ifdef DL_STATIC_TEST
+    #define DL_API
+#elif defined(_WIN32)
     #ifdef DL_EXPORT
         #define DL_API __declspec(dllexport)
     #else
@@ -15,7 +18,7 @@
 #endif
 
 //load file txt
-DL_API int DL_LoadConfig(char* path);
+DL_API int DL_LoadConfig(const char* path);
 DL_API int DL_getValueInt(const char* key, int defaultValue);
 DL_API const char* DL_getValueString(const char* key, const char* defaultValue);
 DL_API double DL_getValueDouble(const char* key, double defaultValue);
