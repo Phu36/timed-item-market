@@ -178,6 +178,40 @@ double DL_getValueDouble(const char* key, double defaultValue){
     
 }
 
+//Read file -> Table
+//Tach 1 dong thanh cot dua tren ki tu
+static vector<string> SplitLine(const string& line, char character){
+    vector<string> field;
+
+    size_t first = 0;
+
+    while (true) {
+        size_t position = line.find(character, first);
+
+        if (position == string::npos) {
+            field.push_back(Trim(line.substr(first)));
+            break;
+        }
+
+        field.push_back(Trim(line.substr(first, position - first)));
+
+        first = position + 1;
+    }
+
+    return field;
+}
+
+//lay so luong dong
+int DL_GetRowCount() {
+    return static_cast<int>(table.size());
+}
+
+
+//lay so luong cot
+int DL_GetColumnCount() {
+    return tableCollumCount;
+}
+
 void DL_DeleteConfig() {
     config.clear();
 }
