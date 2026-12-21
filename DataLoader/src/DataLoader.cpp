@@ -201,13 +201,75 @@ static vector<string> SplitLine(const string& line, char character){
     return field;
 }
 
-//lay so luong dong
+//load file txt table
+int DL_LoadTable(const char* path, char delimiter) {
+    if (path == nullptr) {
+        return 0;
+    }
+
+    if (delimiter == '\0') {
+        return 0;
+    }
+
+    ifstream file(path);
+
+    if (!file.is_open()) {
+        return 0;
+    }
+
+    vector<vector<string>> tempTable;
+
+    string line;
+
+    int expectedColumnCount = 0;
+    bool headerFound = false;
+
+    while (getline(file, line)) {
+        if (IsComment(line)) {
+            continue;
+        }
+
+        vector<string> fields = SplitLine(line, delimiter);
+
+        //dong dau tien hop le la header
+        if (!headerFound) {
+            expectedColumnCount = static_cast<int>(fields.size());
+
+            if (expectedColumnCount == 0) {
+                return 0;
+            }
+
+            headerFound = true;
+
+            //bo qua header, khong luu vao tableData
+            continue;
+        }
+
+        //kiem tra so cot cua cac dong
+        if (static_cast<int>(fields.size()) != expectedColumnCount) {
+            return 0;
+        }
+
+        tempTable.push_back(fields);
+    }
+
+    if (file.bad() || !headerFound) {
+        return 0;
+    }
+
+    // Cap nhat table khi doc thanh cong
+    table.swap(tempTable);
+
+    tableCollumCount = expectedColumnCount;
+
+    return 1;
+}
+
+
 int DL_GetRowCount() {
     return static_cast<int>(table.size());
 }
 
-
-//lay so luong cot
 int DL_GetColumnCount() {
     return tableCollumCount;
 }
