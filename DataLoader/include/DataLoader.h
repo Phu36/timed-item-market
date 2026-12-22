@@ -27,9 +27,9 @@ DL_API double DL_getValueDouble(const char* key, double defaultValue);
 DL_API int DL_LoadTable(char* path, char character);
 DL_API int DL_getCountColumn();
 DL_API int DL_getCountRow();
-DL_API char* getFieldString(int row, int column, char* defaultValue);
-DL_API int getFieldint(int row, int column, int defaultValue);
-DL_API double getFieldDouble(int row, int column, double defaultValue);
+DL_API char* DL_getFieldString(int row, int column);
+DL_API int DL_getFieldint(int row, int column, int defaultValue);
+DL_API double DL_getFieldint(int row, int column, double defaultValue);
 
 //delete
 DL_API void DL_DeleteConfig();

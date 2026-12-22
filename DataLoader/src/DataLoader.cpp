@@ -265,7 +265,7 @@ int DL_LoadTable(const char* path, char delimiter){
 }
 
 //lay gia tri chuoi theo row va column
-const char* DL_GetField(int row, int column){
+const char* DL_getFieldString(int row, int column){
     if (row < 0 || row >= static_cast<int>(table.size())){
         return nullptr;
     }
@@ -280,8 +280,8 @@ const char* DL_GetField(int row, int column){
 
 
 //lay gia tri int theo row va column
-int DL_GetFieldInt(int row, int column, int defaultValue){
-    const char* value = DL_GetField(row, column);
+int DL_getFieldint(int row, int column, int defaultValue){
+    const char* value = DL_getFieldString(row, column);
     int result;
 
     if (!IsInt(value, result)){
@@ -292,8 +292,8 @@ int DL_GetFieldInt(int row, int column, int defaultValue){
 
 
 //lay gia tri double theo row va column
-double DL_GetFieldDouble(int row, int column, double defaultValue){
-    const char* value = DL_GetField(row, column);
+double DL_getFieldint(int row, int column, double defaultValue){
+    const char* value = DL_getFieldString(row, column);
     double result;
 
     if (!IsDoulbe(value, result)) {
@@ -304,11 +304,11 @@ double DL_GetFieldDouble(int row, int column, double defaultValue){
 }
 
 
-int DL_GetRowCount() {
+int DL_getCountRow() {
     return static_cast<int>(table.size());
 }
 
-int DL_GetColumnCount() {
+int DL_getCountColumn() {
     return tableCollumCount;
 }
 
