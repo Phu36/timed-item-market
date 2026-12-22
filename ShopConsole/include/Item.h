@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <memory>
 using namespace std;
 
 struct ItemInfo{
@@ -23,6 +24,7 @@ public:
     virtual ~Item();
     //ham use ao
     virtual void Use() = 0;
+    virtual unique_ptr<Item> clone() const = 0;
     //getter
     const ItemInfo& getItemInfo() const;
     string getName();

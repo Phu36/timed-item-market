@@ -14,3 +14,6 @@ void Equipment::Use(){
     cout << "Tang: " << getItemInfo().healthBonus << " sinh luc va " << getItemInfo().strengthBonus << " suc manh" <<'\n';
     cout << "Hieu luc trong: " << getItemInfo().duration << " giay" << endl;
 }
+unique_ptr<Item> Equipment::clone() const {
+    return make_unique<Equipment>(*this);
+}

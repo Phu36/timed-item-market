@@ -8,6 +8,7 @@ private:
 public:
     Equipment(const ItemInfo& itemInfo, string name, int quantity);
     void Use() override;
+    unique_ptr<Item> clone() const override;
     int getDurability();
     void setDurability(int durability);
 };
