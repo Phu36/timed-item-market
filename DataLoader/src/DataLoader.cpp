@@ -202,11 +202,11 @@ static vector<string> SplitLine(const string& line, char character){
 }
 
 //load file txt table
-int DL_LoadTable(const char* path, char delimiter){
+int DL_LoadTable(const char* path, char character){
     if (path == nullptr){
         return 0;
     }
-    if (delimiter == '\0'){
+    if (character == '\0'){
         return 0;
     }
 
@@ -228,7 +228,7 @@ int DL_LoadTable(const char* path, char delimiter){
             continue;
         }
 
-        vector<string> fields = SplitLine(line, delimiter);
+        vector<string> fields = SplitLine(line, character);
 
         //dong dau tien hop le la header
         if (!headerFound){
@@ -292,7 +292,7 @@ int DL_getFieldint(int row, int column, int defaultValue){
 
 
 //lay gia tri double theo row va column
-double DL_getFieldint(int row, int column, double defaultValue){
+double DL_getFieldDouble(int row, int column, double defaultValue){
     const char* value = DL_getFieldString(row, column);
     double result;
 

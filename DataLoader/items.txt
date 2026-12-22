@@ -1,0 +1,5 @@
+ItemName|Price|Quantity|ResaleRate
+Sword|100|5|0.7
+Shield|200|3|0.6
+Armor|500|2|0.8
+Potion|50|10|0.5

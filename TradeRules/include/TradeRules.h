@@ -1,6 +1,6 @@
 #pragma once
 
-#ifdef STATIC_TEST
+#ifdef TR_STATIC_TEST
     #define TR_API
 #elif defined(_WIN32)
     #ifdef TR_EXPORT

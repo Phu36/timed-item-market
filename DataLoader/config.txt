@@ -1,7 +1,7 @@
-InitialGold=200
+InitialGold=5000
 BaseStrength=10
 BaseHealth=100
 MaxSlots=10
 ResellRate=0.5
 DiscountRate=0.1
-ItemsFile=items.txt
+ItemsFile=DataLoader/items.txt
