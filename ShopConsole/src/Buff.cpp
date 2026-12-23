@@ -1,6 +1,12 @@
 #include<Buff.h>
+#include <string>
+using namespace std;
 
-Buff::Buff(int strengthBonus, int healthBonus, int time): strengthBonus(strengthBonus),healthBonus(healthBonus), remainingTime(time){
+Buff::Buff(string name, int strengthBonus, int healthBonus, int time): name(name), strengthBonus(strengthBonus),healthBonus(healthBonus), remainingTime(time){
+}
+
+string Buff::getName() const {
+    return name;
 }
 
 int Buff::getStrengthBonus() const{

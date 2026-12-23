@@ -1,9 +1,12 @@
 
 #include "Player.h"
+#include "TradeRules.h"
+#include "Consumable.h"
+#include "Equipment.h"
 #include <iostream>
 using namespace std;
 
-Player::Player(int gold, int baseStrength, int baseHealth): gold(gold), baseStrength(baseStrength), baseHealth(baseHealth), currentStrength(baseStrength), currentHealth(baseHealth){
+Player::Player(int gold, int baseStrength, int baseHealth, int maxSlots): gold(gold), baseStrength(baseStrength), baseHealth(baseHealth), currentStrength(baseStrength), currentHealth(baseHealth),bag(maxSlots){
 }
 
 void Player::addBuff(const Buff& buff) {
@@ -72,4 +75,59 @@ void Player::updateBuff(int time){
         }
     }
     recalculateStats();
+}
+
+const vector<Buff>& Player::getBuffs() const {
+    return buffs;
+}
+
+Bag& Player::getBag() {
+    return bag;
+}
+
+const Bag& Player::getBag() const {
+    return bag;
+}
+
+bool Player::buyItem(const Item& item, int quantity, double discountRate){
+    if (quantity <= 0) {
+        cout << "So luong khong hop le\n";
+        return false;
+    }
+
+    //tinh tong tien mua
+    double totalPrice = TR_BuyPrice(item.getItemInfo().price, quantity, discountRate);
+
+    //kiem tra tien
+    if (totalPrice <= 0 || gold < totalPrice) {
+        cout << "Khong du so du\n";
+        return false;
+    }
+
+    //kiem tra cho trong
+    if (!bag.hasSpace(item, quantity)) {
+        cout << "Tui do khong du cho\n";
+        return false;
+    }
+
+    Item* newItem = nullptr;
+    if (item.getItemInfo().isStackable) {
+        newItem = new Consumable(item.getItemInfo(), item.getName(), quantity);
+    } else {
+        newItem = new Equipment(item.getItemInfo(), item.getName(), quantity);
+    }
+
+    //them vat pham vao tui
+    if (newItem == nullptr || !bag.addItem(newItem)) {
+        return false;
+    }
+
+    //tru tien sau khi them thanh cong
+    gold -= totalPrice;
+
+    cout << "Mua vat pham thanh cong!\n";
+    cout << "Tong tien: " << totalPrice << '\n';
+    cout << "Gold con lai: " << gold << '\n';
+
+    return true;
 }

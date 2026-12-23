@@ -23,12 +23,11 @@ public:
     Item(const ItemInfo& itemInfo, string name, int quantity);
     virtual ~Item();
     //ham use ao
-    virtual void Use() = 0;
-    virtual unique_ptr<Item> clone() const = 0;
+    virtual void Use();
     //getter
     const ItemInfo& getItemInfo() const;
-    string getName();
-    int getQuantity();
+    string getName() const;
+    int getQuantity() const;
     //setter
     void setName(string name);
     void setQuantity(int quantity);

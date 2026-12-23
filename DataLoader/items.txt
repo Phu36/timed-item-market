@@ -1,5 +1,15 @@
-ItemName|Price|Quantity|ResaleRate
-Sword|100|5|0.7
-Shield|200|3|0.6
-Armor|500|2|0.8
-Potion|50|10|0.5
+
+ID|Name|Type|Rank|Price|StrengthBonus|HealthBonus|Duration
+
+1|Small Health Potion|Consumable|C|50|0|20|30
+2|Large Health Potion|Consumable|B|120|0|50|60
+3|Strength Potion|Consumable|B|150|10|0|45
+4|Power Potion|Consumable|A|250|20|30|90
+5|Elixir of Strength|Consumable|S|500|40|50|120
+
+6|Wooden Sword|Equipment|C|100|5|0|0
+7|Iron Sword|Equipment|B|250|10|0|0
+8|Steel Sword|Equipment|A|500|20|0|0
+9|Dragon Sword|Equipment|S|1000|40|20|0
+10|Iron Armor|Equipment|B|300|0|50|0
+11|Dragon Armor|Equipment|S|1200|10|100|0

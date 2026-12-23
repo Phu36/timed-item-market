@@ -5,14 +5,17 @@
 class Bag
 {
 private:
-     vector<unique_ptr<Item>> items;
+    vector<Item*> items;
     int maxSlots;
 public:
     Bag(int maxSlots);
+    ~Bag();
 
-    void addItem(const Item& item, int quantity);
+    bool addItem(Item* item);
     void removeItem(int index, int quantity);
     bool hasSpace(const Item& item, int quantity);
+    int getUsedSlots() const;
+    int getMaxSlots() const;
     void display();
 };
 

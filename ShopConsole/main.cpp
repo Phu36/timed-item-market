@@ -1,116 +1,220 @@
-
 #include <iostream>
+#include <string>
+#include <vector>
+#include <TradeRules.h>
+#include <Player.h>
+#include <Item.h>
+#include <Consumable.h>
+#include <Equipment.h>
+#include<DataLoader.h>
 #include <iomanip>
-
-#include "../DataLoader/include/DataLoader.h"
-#include "../TradeRules/include/TradeRules.h"
 
 using namespace std;
 
+
+bool loadItemCatalog(vector<Item*>& itemCatalog) {
+    int rowCount = DL_getCountRow();
+
+    for (int row = 0; row < rowCount; row++) {
+        int id = DL_getFieldint(row, 0, -1);
+
+        const char* name = DL_getFieldString(row, 1);
+        const char* type = DL_getFieldString(row, 2);
+        const char* rankValue = DL_getFieldString(row, 3);
+
+        double price = DL_getFieldDouble(row, 4, -1);
+        int strengthBonus = DL_getFieldint(row, 5, 0);
+        int healthBonus = DL_getFieldint(row, 6, 0);
+        int duration = DL_getFieldint(row, 7, 0);
+
+        //kiem tra du lieu vao
+        if (id <= 0 || name == nullptr || type == nullptr || rankValue == nullptr || rankValue[0] == '\0' || price < 0 || duration < 0) {
+
+            cout << "Du lieu khong phu hop" << row << endl;
+            continue;
+        }
+
+        //chuyen kieu du lieu
+        string itemName = name;
+        string itemType = type;
+        char rank = rankValue[0];
+
+        bool isStackable = (itemType == "Consumable");
+
+        ItemInfo info = {id, price, strengthBonus, healthBonus, duration, rank, isStackable};
+
+        //tao object cho vat pham or trang bi
+        if (itemType == "Consumable") {
+            itemCatalog.push_back(
+                new Consumable(info, itemName, 1)
+            );
+        }
+        else if (itemType == "Equipment") {
+            itemCatalog.push_back(
+                new Equipment(info, itemName, 1)
+            );
+        }
+        else {
+            cout << "Loai vat pham chua ton tai trong cua hang " << row << endl;
+        }
+    }
+    return !itemCatalog.empty();
+}
+
+void displayPlayerInfo(Player& player) {
+    cout << "\n--- Thong Tin Nhan Vat\n";
+    cout << "So tien dang co: " << player.getGold() << endl;
+    int strengthBonus = player.getCurrentStrength() - player.getBaseStrength();
+    int healthBonus = player.getCurrentHealth() - player.getBaseHealth();
+
+    cout << "Suc manh: "<< player.getCurrentStrength()<< " (" << player.getBaseStrength()<< " + " << strengthBonus<< ")"  << endl;
+
+    cout << "Sinh luc: "<< player.getCurrentHealth()<< " (" << player.getBaseHealth()<< " + " << healthBonus<< ")"  << endl;
+
+    cout << "\n--- Cac loai Buff hien dang su dung ---\n";
+
+    const vector<Buff>& buffs = player.getBuffs();
+
+    if (buffs.empty()) {
+        cout << "Chua su dung Buff nao\n";
+    }
+    else {
+        for (int i = 0; i < static_cast<int>(buffs.size()); i++) {
+            cout << "Ten Buff: " << buffs[i].getName()<< endl;
+            cout << "Suc manh tang them: +"<< buffs[i].getStrengthBonus() << endl;
+            cout << "Mau tang them: +"<< buffs[i].getHealthBonus() << endl;
+            cout << "Thoi gian ton tai: "<< buffs[i].getRemainingTime()<< " giay" << endl;
+        }
+    }
+
+    cout << "\n--- Tui do cua nguoi choi ---\n";
+
+    Bag& bag = player.getBag();
+
+    cout << "Su dung: "<< bag.getUsedSlots()<< "/" << bag.getMaxSlots() << endl;
+
+    bag.display();
+
+    cout << "---------------\n";
+}
+
+
+void displayItems(const vector<Item*>& items) {
+    cout << "\n===================== SHOP =====================\n";
+
+    if (items.empty()) {
+        cout << "Cua hang hien khong co vat pham nao!\n";
+        return;
+    }
+
+    cout << left
+         << setw(5)  << "ID"
+         << setw(20) << "Name"
+         << setw(15) << "Type"
+         << setw(8)  << "Rank"
+         << setw(12) << "Price"
+         << setw(12) << "Strength"
+         << setw(12) << "Health"
+         << setw(12) << "Duration"
+         << '\n';
+
+    for (const Item* item : items) {
+        if (item == nullptr) continue;
+
+        const ItemInfo& info = item->getItemInfo();
+
+        cout << left
+             << setw(5)  << info.id
+             << setw(20) << item->getName()
+             << setw(15) << (info.isStackable ? "Consumable" : "Equipment")
+             << setw(8)  << info.rank
+             << setw(12) << fixed << setprecision(2) << info.price
+             << setw(12) << info.strengthBonus
+             << setw(12) << info.healthBonus
+             << setw(12) << info.duration
+             << '\n';
+    }
+}
+void buyItemMenu(Player& player, const vector<Item*>& shopItems, double discountRate) {
+    int id;
+    int quantity;
+
+    cout << "\n---Mua vat pham ---\n";
+
+    cout << "Nhap ID vat pham: ";
+    cin >> id;
+
+    // Tim vat pham theo ID
+    Item* selectedItem = nullptr;
+
+    for (Item* item : shopItems) {
+        if (item->getItemInfo().id == id) {
+            selectedItem = item;
+            break;
+        }
+    }
+    if (selectedItem == nullptr) {
+        cout << "Khong tim thay vat pham!\n";
+        return;
+    }
+    cout << "Nhap so luong muon mua: ";
+    cin >> quantity;
+    player.buyItem(*selectedItem, quantity, discountRate);
+}
 int main() {
-
-    // =================================
-    // 1. LOAD CONFIG
-    // =================================
-
+    //loa file config
     if (DL_LoadConfig("DataLoader/config.txt") == 0) {
         cout << "Cannot load config!" << endl;
         return 1;
     }
 
-    int gold = DL_getValueInt("InitialGold", 0);
-
-    double discount = DL_getValueDouble("DiscountRate", 0);
+    int initialGold = DL_getValueInt("InitialGold", 1000);
+    int baseStrength = DL_getValueInt("BaseStrength", 10);
+    int baseHealth = DL_getValueInt("BaseHealth", 100);
+    int maxSlots = DL_getValueInt("MaxSlots", 10);
+    int discountRate = DL_getValueDouble("DiscountRate", 0.1);
 
     const char* itemFile =
         DL_getValueString("ItemsFile", "DataLoader/items.txt");
 
-    cout << "========== PLAYER INFO ==========" << endl;
-
-    cout << "Initial Gold: " << gold << endl;
-    cout << "Discount Rate: " << discount * 100 << "%" << endl;
-
-    // 2. LOAD TABLE
-    // =================================
-
+    //load items table
     if (DL_LoadTable(itemFile, '|') == 0) {
         cout << "Cannot load item table!" << endl;
-
         DL_DeleteAll();
         return 1;
     }
 
-    cout << "\n========== ITEM TABLE ==========" << endl;
+    //map object item
+    vector<Item*> itemCatalog;
 
-    cout << fixed << setprecision(2);
+    if (!loadItemCatalog(itemCatalog)) {
+        cout << "Danh sach rong!" << endl;
 
-    // =================================
-    // 3. READ TABLE + TRADE RULES
-    // =================================
+        DL_DeleteAll();
+        return 1;
+    }
+    displayItems(itemCatalog);
 
-    for (int row = 0; row < DL_getCountRow(); row++) {
+    //thong tin nhan vat
+    Player player(initialGold, baseStrength, baseHealth, maxSlots);
 
-        // Lay du lieu tung cot
+    displayPlayerInfo(player);
 
-        const char* itemName =
-            DL_getFieldString(row, 0);
+    buyItemMenu(player,itemCatalog,discountRate);
 
-        double price =
-            DL_getFieldDouble(row, 1, -1);
+    displayPlayerInfo(player);
 
-        int quantity =
-            DL_getFieldint(row, 2, 0);
 
-        double resaleRate =
-            DL_getFieldDouble(row, 3, -1);
-
-        // Kiem tra du lieu
-
-        if (itemName == nullptr ||
-            price < 0 ||
-            quantity <= 0 ||
-            resaleRate < 0 ||
-            resaleRate > 1) {
-
-            cout << "Invalid item at row " << row << endl;
-            continue;
-        }
-
-        // =================================
-        // 4. CALCULATE BUY / SELL PRICE
-        // =================================
-
-        double buyPrice =
-            TR_BuyPrice(price, quantity, discount);
-
-        double sellPrice =
-            TR_SellPrice(price, quantity, resaleRate);
-
-        // =================================
-        // 5. DISPLAY RESULT
-        // =================================
-
-        cout << "\nItem: " << itemName << endl;
-
-        cout << "Price: " << price << endl;
-
-        cout << "Quantity: " << quantity << endl;
-
-        cout << "Resale Rate: "
-             << resaleRate * 100 << "%" << endl;
-
-        cout << "Buy Price: " << buyPrice << endl;
-
-        cout << "Sell Price: " << sellPrice << endl;
+    //clear bo nho
+    for (Item* item : itemCatalog) {
+        delete item;
     }
 
-    // =================================
-    // 6. CLEANUP
-    // =================================
+    itemCatalog.clear();
 
     DL_DeleteAll();
 
-    cout << "\n========== END PROGRAM ==========" << endl;
+    cout << "\nEND" << endl;
 
     return 0;
 }

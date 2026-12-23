@@ -11,11 +11,14 @@ const ItemInfo& Item::getItemInfo() const {
     return itemInfo;
 }
 
-string Item::getName(){
+void Item::Use() {
+}
+
+string Item::getName() const{
     return name;
 }
 
-int Item::getQuantity(){
+int Item::getQuantity() const{
     return quantity;
 }
 

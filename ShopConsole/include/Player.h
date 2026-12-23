@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "Buff.h"
+#include "Bag.h"
 using namespace std;
 
 class Player {
@@ -13,11 +14,12 @@ private:
 
     int currentStrength;
     int currentHealth;
+    Bag bag;
 
     vector<Buff> buffs;
 
 public:
-    Player(int initialGold, int baseStrength, int baseHealth);
+    Player(int initialGold, int baseStrength, int baseHealth, int maxSlots);
 
     void addBuff(const Buff& buff);
     void updateBuff(int time);
@@ -30,4 +32,11 @@ public:
     int getCurrentHealth();
 
     void setGold(int gold);
+    Bag& getBag();
+    const Bag& getBag() const;
+
+    const vector<Buff>& getBuffs() const;
+
+    bool buyItem(const Item& item, int quantity, double discountRate);
+    bool sellItem(int index, int quantity, double resellRate);
 };

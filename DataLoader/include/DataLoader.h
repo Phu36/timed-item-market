@@ -1,7 +1,7 @@
 
 #pragma once
 
-#ifdef Đ
+#ifdef DL_STATIC_TEST
     #define DL_API
 #elif defined(_WIN32)
     #ifdef DL_EXPORT

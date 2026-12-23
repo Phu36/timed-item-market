@@ -1,4 +1,4 @@
-InitialGold=5000
+InitialGold=1000
 BaseStrength=10
 BaseHealth=100
 MaxSlots=10

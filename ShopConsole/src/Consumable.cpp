@@ -15,7 +15,3 @@ void Consumable::Use(){
     cout << "Hieu luc trong: " << getItemInfo().duration << " giay" << endl;
     
 }
-
-unique_ptr<Item> Consumable::clone() const {
-    return make_unique<Consumable>(*this);
-}
