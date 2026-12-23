@@ -39,4 +39,5 @@ public:
 
     bool buyItem(const Item& item, int quantity, double discountRate);
     bool sellItem(int index, int quantity, double resellRate);
+    bool useItem(int index);
 };

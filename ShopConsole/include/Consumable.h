@@ -4,6 +4,6 @@
 class Consumable : public Item{
 public:
     Consumable(const ItemInfo& itemInfo, string name, int quantity);
-    void Use() override;
+    bool Use() override;
 };
 

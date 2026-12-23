@@ -11,7 +11,8 @@ const ItemInfo& Item::getItemInfo() const {
     return itemInfo;
 }
 
-void Item::Use() {
+bool Item::Use() {
+    return false;
 }
 
 string Item::getName() const{

@@ -66,46 +66,43 @@ bool Bag::addItem(Item* item) {
     return true;
 }
 
-// Xoa vat pham
-void Bag::removeItem(int index, int quantity) {
-
-    if (index < 0 || index >= static_cast<int>(items.size()) || quantity <= 0) {
+//xoa vat pham
+bool Bag::removeItem(int index, int quantity) {
+    if (index < 0 || index >= static_cast<int>(items.size())
+        || quantity <= 0) {
         cout << "So luong khong hop le\n";
-        return;
+        return false;
     }
-
     Item* item = items[index];
 
-    // Vat pham khong the xep chong
+    //vat pham khong the xep chong
     if (!item->getItemInfo().isStackable) {
 
         if (quantity != 1) {
             cout << "Chi co the ban 1 vat pham\n";
-            return;
+            return false;
         }
 
         delete item;
         items.erase(items.begin() + index);
 
-        cout << "Xoa thanh cong\n";
-        return;
+        return true;
     }
 
-    // Vat pham co the xep chong
+    //vat pham co the xep chong
     if (quantity > item->getQuantity()) {
         cout << "Khong du vat pham de ban\n";
-        return;
+        return false;
     }
-
     item->setQuantity(item->getQuantity() - quantity);
 
-    // Het so luong thi xoa vat pham
+    //het so luong thi xoa vat pham
     if (item->getQuantity() == 0) {
         delete item;
         items.erase(items.begin() + index);
     }
 
-    cout << "Xoa thanh cong\n";
+    return true;
 }
 
 int Bag::getUsedSlots() const {
@@ -139,9 +136,15 @@ void Bag::display() {
         if (equipment != nullptr) {
             cout << "Durability: " << equipment->getDurability() << endl;
         }
-
         cout << "-------------------------\n";
     }
-
     cout << "Slot toi da: " << items.size() << "/" << maxSlots << endl;
+}
+
+Item* Bag::getItem(int index) const {
+    if (index < 0 || index >= items.size()) {
+        return nullptr;
+    }
+
+    return items[index];
 }

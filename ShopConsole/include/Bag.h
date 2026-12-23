@@ -12,10 +12,11 @@ public:
     ~Bag();
 
     bool addItem(Item* item);
-    void removeItem(int index, int quantity);
+    bool removeItem(int index, int quantity);
     bool hasSpace(const Item& item, int quantity);
     int getUsedSlots() const;
     int getMaxSlots() const;
     void display();
+    Item* getItem(int index) const;
 };
 

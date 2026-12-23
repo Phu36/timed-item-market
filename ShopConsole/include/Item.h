@@ -23,7 +23,7 @@ public:
     Item(const ItemInfo& itemInfo, string name, int quantity);
     virtual ~Item();
     //ham use ao
-    virtual void Use();
+    virtual bool Use();
     //getter
     const ItemInfo& getItemInfo() const;
     string getName() const;

@@ -161,10 +161,31 @@ void buyItemMenu(Player& player, const vector<Item*>& shopItems, double discount
     cin >> quantity;
     player.buyItem(*selectedItem, quantity, discountRate);
 }
+
+void sellItemMenu(Player& player, double resellRate) {
+    player.getBag().display();
+
+    int index, quantity;
+    cout << "Nhap vi tri vat pham muon ban: ";
+    cin >> index;
+
+    cout << "Nhap so luong muon ban: ";
+    cin >> quantity;
+
+    player.sellItem(index, quantity, resellRate);
+}
+void useItemMenu(Player& player) {
+    player.getBag().display();
+    int index;
+    cout << "Nhap vi tri vat pham muon su dung: ";
+    cin >> index;
+    player.useItem(index);
+}
 int main() {
-    //loa file config
-    if (DL_LoadConfig("DataLoader/config.txt") == 0) {
-        cout << "Cannot load config!" << endl;
+
+    //load file config
+    if (DL_LoadConfig("DataLoader/config.txt") == 0){
+        cout << "khong tim thay file!" << endl;
         return 1;
     }
 
@@ -172,14 +193,14 @@ int main() {
     int baseStrength = DL_getValueInt("BaseStrength", 10);
     int baseHealth = DL_getValueInt("BaseHealth", 100);
     int maxSlots = DL_getValueInt("MaxSlots", 10);
-    int discountRate = DL_getValueDouble("DiscountRate", 0.1);
+    double discountRate = DL_getValueDouble("DiscountRate", 0.1);
+    double resellRate = DL_getValueDouble("ResellRate", 0.5);
 
-    const char* itemFile =
-        DL_getValueString("ItemsFile", "DataLoader/items.txt");
+    const char* itemFile =DL_getValueString("ItemsFile", "DataLoader/items.txt");
 
     //load items table
     if (DL_LoadTable(itemFile, '|') == 0) {
-        cout << "Cannot load item table!" << endl;
+        cout << "khong the load file item" << endl;
         DL_DeleteAll();
         return 1;
     }
@@ -188,30 +209,73 @@ int main() {
     vector<Item*> itemCatalog;
 
     if (!loadItemCatalog(itemCatalog)) {
-        cout << "Danh sach rong!" << endl;
-
+        cout << "Danh sach rong" << endl;
         DL_DeleteAll();
         return 1;
     }
-    displayItems(itemCatalog);
 
-    //thong tin nhan vat
+    //tao player
     Player player(initialGold, baseStrength, baseHealth, maxSlots);
+    int choice;
+    do {
+        cout << "\n---Chuc nang---\n";
+        cout << "1. Xem danh sach vat pham\n";
+        cout << "2. Xem thong tin nhan vat\n";
+        cout << "3. Mua vat pham\n";
+        cout << "4. Xem tui do\n";
+        cout << "5. Ban vat pham\n";
+        cout << "6. Su dung vat pham\n";
+        cout << "0. Thoat\n";
+        cout << "-----------\n";
+        cout << "Nhap lua chon: ";
 
-    displayPlayerInfo(player);
+        cin >> choice;
 
-    buyItemMenu(player,itemCatalog,discountRate);
+        switch (choice) {
 
-    displayPlayerInfo(player);
+            case 1:
+                displayItems(itemCatalog);
+                break;
 
+            case 2:
+                displayPlayerInfo(player);
+                break;
 
-    //clear bo nho
+            case 3:
+                buyItemMenu(player, itemCatalog, discountRate);
+                break;
+
+            case 4:
+                player.getBag().display();
+                break;
+
+            case 5:
+                sellItemMenu(player, resellRate);
+                break;
+
+            case 6:
+                useItemMenu(player);
+                break;
+
+            case 0:
+                cout << "Thoat chuong trinh!\n";
+                break;
+
+            default:
+                cout << "Lua chon khong hop le!\n";
+                break;
+        }
+
+    } while (choice != 0);
+
+    // giai phong bo nho itemCatalog
     for (Item* item : itemCatalog) {
         delete item;
     }
 
     itemCatalog.clear();
 
+    // giai phong DataLoader
     DL_DeleteAll();
 
     cout << "\nEND" << endl;
