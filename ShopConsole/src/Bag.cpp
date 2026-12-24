@@ -9,31 +9,22 @@ Bag::Bag(int maxSlots) : maxSlots(maxSlots) {
 }
 
 //giai phong bo nho
-Bag::~Bag() {
-    for (Item* item : items) {
-        delete item;
-    }
-    items.clear();
-}
+Bag::~Bag() {}
 
 //kiem tra tui con trong hay khong
 bool Bag::hasSpace(const Item& item, int quantity){
     if (quantity <= 0) {
         return false;
     }
-
     // Vat pham co the xep chong
     if (item.getItemInfo().isStackable) {
-
         for (const auto& currentItem : items) {
             if (currentItem->getItemInfo().id == item.getItemInfo().id) {
                 return true;
             }
         }
-
         return items.size() + 1 <= maxSlots;
     }
-
     //trang bi khong the xep chong
     return items.size() + quantity <= maxSlots;
 }
@@ -82,10 +73,8 @@ bool Bag::removeItem(int index, int quantity) {
         return false;
     }
     Item* item = items[index];
-
     //vat pham khong the xep chong
     if (!item->getItemInfo().isStackable) {
-
         if (quantity != 1) {
             cout << "Chi co the ban 1 vat pham\n";
             return false;
@@ -113,7 +102,7 @@ bool Bag::removeItem(int index, int quantity) {
     return true;
 }
 
-int Bag::getUsedSlots() const {
+int Bag::getUseSlots() const {
     return items.size();
 }
 
@@ -128,23 +117,20 @@ void Bag::display() {
         cout << "Tui rong\n";
         return;
     }
-
     cout << "\n---TUI DO CUA NGUOI CHOI---\n";
 
     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-
         cout << "Slot: " << i << endl;
         cout << "Item ID: " << items[i]->getItemInfo().id << endl;
         cout << "Name: " << items[i]->getName() << endl;
         cout << "Quantity: " << items[i]->getQuantity() << endl;
 
-        // Hien thi do ben neu la Equipment
+        //hien thi do ben neu la trang bi
         Equipment* equipment = dynamic_cast<Equipment*>(items[i]);
 
         if (equipment != nullptr) {
             cout << "Durability: " << equipment->getDurability() << endl;
         }
-
         cout << "-------------------------\n";
     }
 
@@ -155,6 +141,5 @@ Item* Bag::getItem(int index) const {
     if (index < 0 || index >= items.size()) {
         return nullptr;
     }
-
     return items[index];
 }

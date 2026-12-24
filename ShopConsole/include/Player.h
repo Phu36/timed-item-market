@@ -19,11 +19,11 @@ private:
     vector<Buff> buffs;
 
 public:
-    Player(int initialGold, int baseStrength, int baseHealth, int maxSlots);
+    Player(int gold, int baseStrength, int baseHealth, int maxSlots);
 
     void addBuff(const Buff& buff);
     void updateBuff();
-    void recalculateStats();
+    void updateStat();
 
     int getGold();
     int getBaseStrength();
@@ -33,7 +33,6 @@ public:
 
     void setGold(int gold);
     Bag& getBag();
-    const Bag& getBag() const;
 
     const vector<Buff>& getBuffs() const;
 

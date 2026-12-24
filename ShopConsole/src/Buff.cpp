@@ -2,8 +2,7 @@
 #include <algorithm>
 #include <cmath>
 
-Buff::Buff(string name, int strengthBonus, int healthBonus, int time) : name(name), strengthBonus(strengthBonus), healthBonus(healthBonus), remainingTime(time)
-{
+Buff::Buff(string name, int strengthBonus, int healthBonus, int time) : name(name), strengthBonus(strengthBonus), healthBonus(healthBonus), remainingTime(time){
     setRemainingTime(time);
 }
 

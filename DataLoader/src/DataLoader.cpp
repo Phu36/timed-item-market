@@ -179,7 +179,7 @@ double DL_getValueDouble(const char* key, double defaultValue){
 }
 
 //Read file -> Table
-//Tach 1 dong thanh cot dua tren ki tu
+//tach 1 dong thanh cot dua tren ki tu
 static vector<string> SplitLine(const string& line, char character){
     vector<string> field;
 
@@ -206,9 +206,6 @@ int DL_LoadTable(const char* path, char character){
     if (path == nullptr){
         return 0;
     }
-    if (character == '\0'){
-        return 0;
-    }
 
     ifstream file(path);
 
@@ -230,17 +227,14 @@ int DL_LoadTable(const char* path, char character){
 
         vector<string> fields = SplitLine(line, character);
 
-        //dong dau tien hop le la header
+        //dong dau tien hop le la header thi bo qua
         if (!headerFound){
             expectedColumnCount = static_cast<int>(fields.size());
 
             if (expectedColumnCount == 0) {
                 return 0;
             }
-
             headerFound = true;
-
-            //bo qua header, khong luu vao tableData
             continue;
         }
 

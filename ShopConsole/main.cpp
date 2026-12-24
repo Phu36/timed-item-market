@@ -12,7 +12,7 @@
 using namespace std;
 
 
-bool loadItemCatalog(vector<Item*>& itemCatalog) {
+bool loadItem(vector<Item*>& item) {
     int rowCount = DL_getCountRow();
 
     for (int row = 0; row < rowCount; row++) {
@@ -45,12 +45,12 @@ bool loadItemCatalog(vector<Item*>& itemCatalog) {
 
         //tao object cho vat pham or trang bi
         if (itemType == "Consumable") {
-            itemCatalog.push_back(
+            item.push_back(
                 new Consumable(info, itemName, 1)
             );
         }
         else if (itemType == "Equipment") {
-            itemCatalog.push_back(
+            item.push_back(
                 new Equipment(info, itemName, 1)
             );
         }
@@ -58,10 +58,10 @@ bool loadItemCatalog(vector<Item*>& itemCatalog) {
             cout << "Loai vat pham chua ton tai trong cua hang " << row << endl;
         }
     }
-    return !itemCatalog.empty();
+    return !item.empty();
 }
 
-void displayPlayerInfo(Player& player) {
+void playerInfo(Player& player) {
     cout << "\n--- Thong Tin Nhan Vat\n";
     cout << "So tien dang co: " << player.getGold() << endl;
     int strengthBonus = player.getCurrentStrength() - player.getBaseStrength();
@@ -88,7 +88,7 @@ void displayPlayerInfo(Player& player) {
     cout << "\n--- Tui do cua nguoi choi ---\n";
 
     Bag& bag = player.getBag();
-    cout << "Su dung: "<< bag.getUsedSlots()<< "/" << bag.getMaxSlots() << endl;
+    cout << "Su dung: "<< bag.getUseSlots()<< "/" << bag.getMaxSlots() << endl;
     bag.display();
     cout << "---------------\n";
 }
@@ -115,9 +115,7 @@ void displayItems(const vector<Item*>& items) {
 
     for (const Item* item : items) {
         if (item == nullptr) continue;
-
         const ItemInfo& info = item->getItemInfo();
-
         cout << left
              << setw(5)  << info.id
              << setw(20) << item->getName()
@@ -130,7 +128,7 @@ void displayItems(const vector<Item*>& items) {
              << '\n';
     }
 }
-void buyItemMenu(Player& player, const vector<Item*>& shopItems, double discountRate) {
+void buyItem(Player& player, const vector<Item*>& shopItems, double discountRate) {
     int id;
     int quantity;
     cout << "\n---Mua vat pham ---\n";
@@ -154,7 +152,7 @@ void buyItemMenu(Player& player, const vector<Item*>& shopItems, double discount
     player.buyItem(*selectedItem, quantity, discountRate);
 }
 
-void sellItemMenu(Player& player, double resellRate) {
+void sellItem(Player& player, double resellRate) {
     player.getBag().display();
 
     int index, quantity;
@@ -166,7 +164,7 @@ void sellItemMenu(Player& player, double resellRate) {
 
     player.sellItem(index, quantity, resellRate);
 }
-void useItemMenu(Player& player) {
+void useItem(Player& player) {
     player.getBag().display();
     int index;
     cout << "Nhap vi tri vat pham muon su dung: ";
@@ -193,16 +191,16 @@ int main() {
     //load items table
     if (DL_LoadTable(itemFile, '|') == 0) {
         cout << "khong the load file item" << endl;
-        DL_DeleteAll();
+        DL_DeleteTable();
         return 1;
     }
 
     //map object item
-    vector<Item*> itemCatalog;
+    vector<Item*> items;
 
-    if (!loadItemCatalog(itemCatalog)) {
+    if (!loadItem(items)) {
         cout << "Danh sach rong" << endl;
-        DL_DeleteAll();
+        DL_DeleteTable();
         return 1;
     }
 
@@ -226,22 +224,22 @@ int main() {
 
         switch (choice) {
             case 1:
-                displayItems(itemCatalog);
+                displayItems(items);
                 break;
             case 2:
-                displayPlayerInfo(player);
+                playerInfo(player);
                 break;
             case 3:
-                buyItemMenu(player, itemCatalog, discountRate);
+                buyItem(player, items, discountRate);
                 break;
             case 4:
                 player.getBag().display();
                 break;
             case 5:
-                sellItemMenu(player, resellRate);
+                sellItem(player, resellRate);
                 break;
             case 6:
-                useItemMenu(player);
+                useItem(player);
                 break;
             case 0:
                 cout << "Thoat chuong trinh!\n";
@@ -253,14 +251,8 @@ int main() {
 
     } while (choice != 0);
 
-    // giai phong bo nho itemCatalog
-    for (Item* item : itemCatalog) {
-        delete item;
-    }
-
-    itemCatalog.clear();
-
-    // giai phong DataLoader
+ 
+    // giai phong bo nho
     DL_DeleteAll();
 
     cout << "\nEND" << endl;

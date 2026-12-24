@@ -14,7 +14,7 @@ public:
     bool addItem(Item* item);
     bool removeItem(int index, int quantity);
     bool hasSpace(const Item& item, int quantity);
-    int getUsedSlots() const;
+    int getUseSlots() const;
     int getMaxSlots() const;
     void display();
     Item* getItem(int index) const;

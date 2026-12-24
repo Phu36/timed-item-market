@@ -19,12 +19,12 @@ void Player::addBuff(const Buff& buff) {
             currentBuff.setRemainingTime(
                 buff.getRemainingTime()
             );
-            recalculateStats();
+            updateStat();
             return;
         }
     }
     buffs.push_back(buff);
-    recalculateStats();
+    updateStat();
 }
 
 
@@ -55,10 +55,9 @@ void Player::setGold(int gold) {
 }
 
 //tinh lai chi so nhan vat
-void Player::recalculateStats() {
+void Player::updateStat() {
     currentStrength = baseStrength;
     currentHealth = baseHealth;
-
     for (const Buff& buff : buffs) {
         currentStrength += buff.getStrengthBonus();
         currentHealth += buff.getHealthBonus();
@@ -67,7 +66,17 @@ void Player::recalculateStats() {
 
 //cap nhat lai buff
 void Player::updateBuff() {
-    
+    auto it = buffs.begin();
+    while (it != buffs.end()) {
+    if (it->isExpired()) {
+        cout << "Buff " << it->getName() << " da het thoi gian!\n";
+        it = buffs.erase(it);
+        updateStat();
+    }
+    else{
+            ++it;
+        }
+    }
 }
 
 const vector<Buff>& Player::getBuffs() const {
@@ -78,9 +87,6 @@ Bag& Player::getBag() {
     return bag;
 }
 
-const Bag& Player::getBag() const {
-    return bag;
-}
 
 bool Player::buyItem(const Item& item, int quantity, double discountRate){
     if (quantity <= 0) {
@@ -89,10 +95,10 @@ bool Player::buyItem(const Item& item, int quantity, double discountRate){
     }
 
     //tinh tong tien mua
-    double totalPrice = TR_BuyPrice(item.getItemInfo().price, quantity, discountRate);
+    double total= TR_BuyPrice(item.getItemInfo().price, quantity, discountRate);
 
     //kiem tra tien
-    if (totalPrice <= 0 || gold < totalPrice) {
+    if (total <= 0 || gold < total) {
         cout << "Khong du so du\n";
         return false;
     }
@@ -116,10 +122,10 @@ bool Player::buyItem(const Item& item, int quantity, double discountRate){
     }
 
     //tru tien sau khi them thanh cong
-    gold -= totalPrice;
+    gold -= total;
 
     cout << "Mua vat pham thanh cong!\n";
-    cout << "Tong tien: " << totalPrice << '\n';
+    cout << "Tong tien: " << total << '\n';
     cout << "Gold con lai: " << gold << '\n';
 
     return true;
@@ -135,18 +141,16 @@ bool Player::sellItem(int index, int quantity, double resellRate) {
         cout << "So luong khong hop le\n";
         return false;
     }
-
     if (!item->getItemInfo().isStackable && quantity != 1) {
         cout << "Chi co the ban 1 vat pham\n";
         return false;
     }
-
     if (quantity > item->getQuantity()) {
         cout << "Khong du vat pham de ban\n";
         return false;
     }
 
-    double sellPrice = TR_SellPrice(item->getItemInfo().price, quantity, resellRate);
+    double total = TR_SellPrice(item->getItemInfo().price, quantity, resellRate);
 
     //xoa vat pham
     if (!bag.removeItem(index, quantity)) {
@@ -154,10 +158,10 @@ bool Player::sellItem(int index, int quantity, double resellRate) {
     }
 
     //cong tien
-    gold += static_cast<int>(sellPrice);
+    gold += static_cast<int>(total);
 
     cout << "Ban vat pham thanh cong!\n";
-    cout << "Nhan duoc: " << sellPrice << " gold\n";
+    cout << "Nhan duoc: " << total << " gold\n";
 
     return true;
 }
@@ -175,12 +179,7 @@ bool Player::useItem(int index) {
         return false;
     }
     const ItemInfo& info = item->getItemInfo();
-    Buff buff(
-        item->getName(),
-        info.strengthBonus,
-        info.healthBonus,
-        info.duration
-    );
+    Buff buff(item->getName(), info.strengthBonus, info.healthBonus, info.duration);
     addBuff(buff);
 
     //het so luong thi xoa khoi Bag
