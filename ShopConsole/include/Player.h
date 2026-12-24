@@ -22,7 +22,7 @@ public:
     Player(int initialGold, int baseStrength, int baseHealth, int maxSlots);
 
     void addBuff(const Buff& buff);
-    void updateBuff(int time);
+    void updateBuff();
     void recalculateStats();
 
     int getGold();

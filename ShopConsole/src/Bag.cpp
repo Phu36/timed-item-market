@@ -8,7 +8,7 @@ using namespace std;
 Bag::Bag(int maxSlots) : maxSlots(maxSlots) {
 }
 
-// Giai phong bo nho
+//giai phong bo nho
 Bag::~Bag() {
     for (Item* item : items) {
         delete item;
@@ -16,8 +16,8 @@ Bag::~Bag() {
     items.clear();
 }
 
-// Kiem tra tui con trong hay khong
-bool Bag::hasSpace(const Item& item, int quantity) {
+//kiem tra tui con trong hay khong
+bool Bag::hasSpace(const Item& item, int quantity){
     if (quantity <= 0) {
         return false;
     }
@@ -34,7 +34,7 @@ bool Bag::hasSpace(const Item& item, int quantity) {
         return items.size() + 1 <= maxSlots;
     }
 
-    // Trang bi khong the xep chong
+    //trang bi khong the xep chong
     return items.size() + quantity <= maxSlots;
 }
 
@@ -58,9 +58,17 @@ bool Bag::addItem(Item* item) {
                 return true;
             }
         }
+        //them vat pham moi vao tui
+        items.push_back(item);
+    }else{
+        for (size_t i = 0; i < quantity; i++)
+        {
+            Item* newItem = new Equipment(item->getItemInfo(), item->getName(), 1);
+            items.push_back(newItem);
+        }
+        
     }
-    //them vat pham moi vao tui
-    items.push_back(item);
+    
 
     cout << "Them thanh cong\n";
     return true;
@@ -136,8 +144,10 @@ void Bag::display() {
         if (equipment != nullptr) {
             cout << "Durability: " << equipment->getDurability() << endl;
         }
+
         cout << "-------------------------\n";
     }
+
     cout << "Slot toi da: " << items.size() << "/" << maxSlots << endl;
 }
 

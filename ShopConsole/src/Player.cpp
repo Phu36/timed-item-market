@@ -13,7 +13,16 @@ void Player::addBuff(const Buff& buff) {
     if (buff.getRemainingTime() <= 0) {
         return;
     }
-
+    for (Buff& currentBuff : buffs) {
+        if (currentBuff.getName() == buff.getName()) {
+            //reset thoi gian theo Item moi su dung
+            currentBuff.setRemainingTime(
+                buff.getRemainingTime()
+            );
+            recalculateStats();
+            return;
+        }
+    }
     buffs.push_back(buff);
     recalculateStats();
 }
@@ -56,24 +65,9 @@ void Player::recalculateStats() {
     }
 }
 
-//cap nhat thoi gian buff
-void Player::updateBuff(int time){
-    // if (time <= 0) {
-    //     return;
-    // }
-    // auto it = buffs.begin();
-    // while(it != buffs.end()){
-    //     int remainingTime = it->getRemainingTime() - time;
-    //     if (remainingTime <= 0){
-    //         cout << "Buff het thoi gian hieu luc\n";
-    //         it = buffs.erase(it);
-    //     }
-    //     else{
-    //         it->setRemainingTime(remainingTime);
-    //         ++it;
-    //     }
-    // }
-    // recalculateStats();
+//cap nhat lai buff
+void Player::updateBuff() {
+    
 }
 
 const vector<Buff>& Player::getBuffs() const {
@@ -133,12 +127,10 @@ bool Player::buyItem(const Item& item, int quantity, double discountRate){
 
 bool Player::sellItem(int index, int quantity, double resellRate) {
     Item* item = bag.getItem(index);
-
     if (item == nullptr) {
         cout << "Vat pham khong hop le\n";
         return false;
     }
-
     if (quantity <= 0) {
         cout << "So luong khong hop le\n";
         return false;
@@ -161,7 +153,7 @@ bool Player::sellItem(int index, int quantity, double resellRate) {
         return false;
     }
 
-    //xo thanh cong thi con tien
+    //cong tien
     gold += static_cast<int>(sellPrice);
 
     cout << "Ban vat pham thanh cong!\n";
@@ -178,7 +170,7 @@ bool Player::useItem(int index) {
         return false;
     }
 
-    //goi ham ao Use
+    //goi ham ao use
     if (!item->Use()) {
         return false;
     }
@@ -191,7 +183,7 @@ bool Player::useItem(int index) {
     );
     addBuff(buff);
 
-    //neu Consumable da het so luong thi xoa khoi Bag
+    //het so luong thi xoa khoi Bag
     if (info.isStackable) {
         bag.removeItem(index, 1);
     }

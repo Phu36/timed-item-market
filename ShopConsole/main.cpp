@@ -28,7 +28,7 @@ bool loadItemCatalog(vector<Item*>& itemCatalog) {
         int duration = DL_getFieldint(row, 7, 0);
 
         //kiem tra du lieu vao
-        if (id <= 0 || name == nullptr || type == nullptr || rankValue == nullptr || rankValue[0] == '\0' || price < 0 || duration < 0) {
+        if (id <= 0 || name == nullptr || type == nullptr || rankValue == nullptr || price < 0 || duration < 0) {
 
             cout << "Du lieu khong phu hop" << row << endl;
             continue;
@@ -68,9 +68,7 @@ void displayPlayerInfo(Player& player) {
     int healthBonus = player.getCurrentHealth() - player.getBaseHealth();
 
     cout << "Suc manh: "<< player.getCurrentStrength()<< " (" << player.getBaseStrength()<< " + " << strengthBonus<< ")"  << endl;
-
     cout << "Sinh luc: "<< player.getCurrentHealth()<< " (" << player.getBaseHealth()<< " + " << healthBonus<< ")"  << endl;
-
     cout << "\n--- Cac loai Buff hien dang su dung ---\n";
 
     const vector<Buff>& buffs = player.getBuffs();
@@ -90,11 +88,8 @@ void displayPlayerInfo(Player& player) {
     cout << "\n--- Tui do cua nguoi choi ---\n";
 
     Bag& bag = player.getBag();
-
     cout << "Su dung: "<< bag.getUsedSlots()<< "/" << bag.getMaxSlots() << endl;
-
     bag.display();
-
     cout << "---------------\n";
 }
 
@@ -138,13 +133,10 @@ void displayItems(const vector<Item*>& items) {
 void buyItemMenu(Player& player, const vector<Item*>& shopItems, double discountRate) {
     int id;
     int quantity;
-
     cout << "\n---Mua vat pham ---\n";
-
     cout << "Nhap ID vat pham: ";
     cin >> id;
 
-    // Tim vat pham theo ID
     Item* selectedItem = nullptr;
 
     for (Item* item : shopItems) {
@@ -218,6 +210,7 @@ int main() {
     Player player(initialGold, baseStrength, baseHealth, maxSlots);
     int choice;
     do {
+        
         cout << "\n---Chuc nang---\n";
         cout << "1. Xem danh sach vat pham\n";
         cout << "2. Xem thong tin nhan vat\n";
@@ -232,35 +225,27 @@ int main() {
         cin >> choice;
 
         switch (choice) {
-
             case 1:
                 displayItems(itemCatalog);
                 break;
-
             case 2:
                 displayPlayerInfo(player);
                 break;
-
             case 3:
                 buyItemMenu(player, itemCatalog, discountRate);
                 break;
-
             case 4:
                 player.getBag().display();
                 break;
-
             case 5:
                 sellItemMenu(player, resellRate);
                 break;
-
             case 6:
                 useItemMenu(player);
                 break;
-
             case 0:
                 cout << "Thoat chuong trinh!\n";
                 break;
-
             default:
                 cout << "Lua chon khong hop le!\n";
                 break;

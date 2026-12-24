@@ -22,13 +22,12 @@ private:
 public:
     Item(const ItemInfo& itemInfo, string name, int quantity);
     virtual ~Item();
-    //ham use ao
     virtual bool Use();
-    //getter
+
     const ItemInfo& getItemInfo() const;
     string getName() const;
     int getQuantity() const;
-    //setter
+
     void setName(string name);
     void setQuantity(int quantity);
 
