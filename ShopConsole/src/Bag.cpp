@@ -60,7 +60,6 @@ bool Bag::addItem(Item* item) {
         
     }
     
-
     cout << "Them thanh cong\n";
     return true;
 }
@@ -110,7 +109,7 @@ int Bag::getMaxSlots() const {
     return maxSlots;
 }
 
-// Hien thi tui do
+//hien thi tui do
 void Bag::display() {
 
     if (items.empty()) {
@@ -120,16 +119,16 @@ void Bag::display() {
     cout << "\n---TUI DO CUA NGUOI CHOI---\n";
 
     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-        cout << "Slot: " << i << endl;
-        cout << "Item ID: " << items[i]->getItemInfo().id << endl;
-        cout << "Name: " << items[i]->getName() << endl;
-        cout << "Quantity: " << items[i]->getQuantity() << endl;
+        cout << "Vi tri: " << i << endl;
+        cout << "Id: " << items[i]->getItemInfo().id << endl;
+        cout << "Ten: " << items[i]->getName() << endl;
+        cout << "So luong: " << items[i]->getQuantity() << endl;
 
         //hien thi do ben neu la trang bi
         Equipment* equipment = dynamic_cast<Equipment*>(items[i]);
 
         if (equipment != nullptr) {
-            cout << "Durability: " << equipment->getDurability() << endl;
+            cout << "Do ben: " << equipment->getDurability() << endl;
         }
         cout << "-------------------------\n";
     }

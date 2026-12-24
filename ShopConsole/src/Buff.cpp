@@ -13,7 +13,6 @@ void Buff::setRemainingTime(int remainingTime) {
 
 int Buff::getRemainingTime() const {
     auto now = chrono::steady_clock::now();
-
     if (now >= expireTime) {
         return 0;
     }
