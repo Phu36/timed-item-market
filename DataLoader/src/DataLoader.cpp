@@ -3,7 +3,6 @@
 #include <vector>
 #include <fstream>
 #include <unordered_map>
-#include <cerrno>
 #include <string>
 #include <climits>
 #include <cmath>
@@ -49,14 +48,7 @@ static bool IsInt(const char* value, int& result){
         return false;
     }
 
-    errno = 0;
-    char* last = nullptr;
-    long number = strtol(newValue.c_str(), &last, 10);
-    if (last == newValue.c_str() || *last != '\0' ||
-        errno == ERANGE )
-    {
-        return false;
-    }
+    long number = strtol(newValue.c_str(), nullptr, 10);
     
     result = static_cast<int>(number);
     return true;
@@ -72,13 +64,7 @@ static bool IsDoulbe(const char* value, double& result){
     {
         return false;
     }
-    errno=0;
-    char* last = nullptr;
-    double number = strtod(newValue.c_str(), &last);
-    if (newValue.c_str()==last || *last != '\0' || errno == ERANGE)
-    {
-        return false;
-    }
+    double number = strtod(newValue.c_str(), nullptr);
     result = static_cast<double>(number);
     return true;
     

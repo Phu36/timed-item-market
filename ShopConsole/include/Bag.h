@@ -10,7 +10,6 @@ private:
 public:
     Bag(int maxSlots);
     ~Bag();
-
     bool addItem(Item* item);
     bool removeItem(int index, int quantity);
     bool hasSpace(const Item& item, int quantity);

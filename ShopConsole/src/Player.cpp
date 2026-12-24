@@ -66,17 +66,7 @@ void Player::updateStat() {
 
 //cap nhat lai buff
 void Player::updateBuff() {
-    auto it = buffs.begin();
-    while (it != buffs.end()) {
-    if (it->isExpired()) {
-        cout << "Buff " << it->getName() << " da het thoi gian!\n";
-        it = buffs.erase(it);
-        updateStat();
-    }
-    else{
-            ++it;
-        }
-    }
+    
 }
 
 const vector<Buff>& Player::getBuffs() const {
@@ -173,7 +163,6 @@ bool Player::useItem(int index) {
         cout << "Vat pham khong hop le!\n";
         return false;
     }
-
     //goi ham ao use
     if (!item->Use()) {
         return false;
